@@ -75,8 +75,7 @@ class TeleOp : LinearOpMode() {
                 module!!.clearBulkCache()
             }
 
-            currentGamepad1.copy(gamepad1)
-            currentGamepad2.copy(gamepad2)
+
             //init a lot of booleans that define actions to do this turn, also drive modifiers
             //ensure: intake toggles, outake, transfer stop/start, aiming?, firing, shooter reverse, shooter on/off
             val driveModeSnail = false //not yet mapped
