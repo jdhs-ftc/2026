@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode
-
+//imports:
 import com.qualcomm.hardware.lynx.LynxModule
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
+import com.qualcomm.robotcore.util.ElapsedTime
+import com.qualcomm.robotcore.hardware.DcMotorEx
+import com.qualcomm.robotcore.hardware.HardwareMap
 
-//imports:
 
 
 
@@ -26,11 +28,15 @@ class TeleOp : LinearOpMode() {
     val showStateTel = true
     val showIntakeTel = true
     val showShooterTel = true
-    var modeindex = 0
-    val modelen = 3
-    //I have idea: have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) lowkey cooking
+
+    // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) lowkey cooking
+    var Aiming = false
+
+
+
     override fun runOpMode() {
 
+        val time = ElapsedTime()
 
         //( by ASExtraLogging start? and april tag  enablement)
 
@@ -50,7 +56,7 @@ class TeleOp : LinearOpMode() {
 
         //val to allow enabling feild centric mode
         val feildCentric = false
-        val feildCentricWorks = false
+        val feildCentricToggleable = false
 
         //vars to use
         var speed = 1.00
@@ -73,6 +79,24 @@ class TeleOp : LinearOpMode() {
             currentGamepad2.copy(gamepad2)
             //init a lot of booleans that define actions to do this turn, also drive modifiers
             //ensure: intake toggles, outake, transfer stop/start, aiming?, firing, shooter reverse, shooter on/off
+            val driveModeSnail = false //not yet mapped
+            val driveModeTurbo = false //not yet mapped
+            val driveModeZoom = true //not yet mapped
+            val driveModeLocalOvveride = false //not yet mapped
+            val IntakeToggled = gamepad1.xWasPressed()
+            val IntakeOn = gamepad1.leftBumperWasPressed()
+            val IntakeOff = gamepad1.leftBumperWasReleased()
+            val Outake = gamepad1.b
+            val drive = gamepad1.left_stick_y
+            val strafe = gamepad1.left_stick_x
+            val axial = gamepad1.right_stick_x
+            val startAim = gamepad1.aWasPressed()
+            val stopaim = gamepad1.aWasReleased()//I do not like this
+            //Y shall be used for other aiming function
+            //gamepad1.start shall be used for a spec function, like change team, same with the
+            //gamepad1.back also shall
+            //dpad used for fine tunign functions like minor rev adjustments
+
 
 
             //put conditionals to deal with those
@@ -108,7 +132,5 @@ class TeleOp : LinearOpMode() {
         }
 
     }
-    fun NextMode(){
-        modeindex = (modeindex+1)%modelen
-    }
+
 }
