@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode
 
+import com.qualcomm.hardware.lynx.LynxModule
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 
 //imports:
@@ -8,18 +10,34 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 
 
 @TeleOp(name = "Tele Ops we are fire")
-class
+class TeleOp : LinearOpMode() {
 
-        //jay makes a pidf controller, i dunno why, also a brake threshold and heading Ks
+    //jay makes a pidf controller,, also a brake threshold and heading Ks
 
-        //Jay finds and saves the expansion
+    //Jay finds and saves the expansion and drive hub, I just making it quick, no distinction
+    // Important Step 2: Get access to a list of Expansion Hub Modules to enable changing caching methods.
+    val allHubs: List<LynxModule?>? = hardwareMap.getAll<LynxModule?>(LynxModule::class.java)
 
-        //jay saves the start pose and creates drivetrain var, as well as gamepads and speed and heading vars, and bools to decide wither to show various telemetry (do impliment this), and aimMode var and robot.
+    //jay saves the start pose and creates drivetrain var, as well as gamepads and speed and heading vars, and bools to decide wither to show various telemetry (do impliment this), and aimMode var and robot.
+    //varois booleans to toggle showing/hiding various telemetries, turniong off not used ones hides cluttery unnescisary data, and minor perf boost
+    val showDriverTel = true
+    val showLoopTime = true
+    val showWheelTel = true
+    val showStateTel = true
+    val showIntakeTel = true
+    val showShooterTel = true
+    var modeindex = 0
+    val modelen = 3
+    //I have idea: have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) lowkey cooking
+    override fun runOpMode() {
 
-        //I have idea: have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) lowkey cooking
 
-        //Jay has runopmode here. (followed by ASExtraLogging start? and april tag  enablement)
-        //bulk caching
+        //( by ASExtraLogging start? and april tag  enablement)
+
+        //bulk caching enablement of manual mode (extra efficient)
+        for (module in allHubs) {
+            module.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL)
+        }
         //Jay has: telemetry.msTransmissionInterval = 50
 //        telemetry =
 //            MultipleTelemetry(telemetry, FtcDashboard.getInstance().telemetry, LogTelemetry())
@@ -34,13 +52,22 @@ class
         val feildCentric = false
         val feildCentricWorks = false
 
+        //vars to use
+        var speed = 1.00
+
         waitForStart()
 
         if (isStopRequested) return
 
         //runing loop
-        while (opModeIsActive()){
-            //reset loop time, CLEAR BULK CACHE
+        while (opModeIsActive()) {
+            //reset loop time, CLEAR BULK CACHEing
+
+
+            // Important Step  using MANUAL mode, you must clear the BulkCache once per control cycle
+            for (module in allHubs!!) {
+                module!!.clearBulkCache()
+            }
 
             currentGamepad1.copy(gamepad1)
             currentGamepad2.copy(gamepad2)
@@ -48,15 +75,7 @@ class
             //ensure: intake toggles, outake, transfer stop/start, aiming?, firing, shooter reverse, shooter on/off
 
 
-
-
             //put conditionals to deal with those
-
-
-
-
-
-
 
 
             //put vals for major/extra stuff, like dep stuff or switching teams
@@ -64,7 +83,7 @@ class
             //put speed handles (we may want like 70% speed to be default with a super speed mode as well as slow mode, also somewhere have a toggle for slow for little chillens
 
 
-            if (feildCentric){
+            if (feildCentric) {
                 //find vector of rotation and  team specific vector from feild
                 //use triggers (only if over like 0.01 ish) to rotate target heading and reset driver turned
                 //use jostick heading to modify base heading to get a new target heading, or if in shooting mode set to goal targeting heading using Apriltags
@@ -73,19 +92,23 @@ class
                 //update the headign controller
                 //pass axis motion controll as the adjusted vector of the inputs
 
-            }
-            else{
+            } else {
                 //standared robot centric movement
             }
-            //jay uses RR for all the controls, passing shoo
+            //jay uses RR for all the controls, passing shooter spin up and spin down as run functions using RR
+            //deal with shooter spinup/down, and speed, using the PIDF built into the motors!
 
+            //TELEMETTRY
+            //jay uses drawing to draw the feild and robot, maybye make this work.
+            //add to list of avg loop time used to find avg loop time, .removeFirst() if over a set size. (1000)
 
-
-
-
-
-
-
+            //add conditional telemetry outputs
 
 
         }
+
+    }
+    fun NextMode(){
+        modeindex = (modeindex+1)%modelen
+    }
+}
