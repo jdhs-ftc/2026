@@ -41,8 +41,10 @@ class TeleOp : LinearOpMode() {
         //( by ASExtraLogging start? and april tag  enablement)
 
         //bulk caching enablement of manual mode (extra efficient)
-        for (module in allHubs) {
-            module.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL)
+        if (allHubs != null) {
+            for (module in allHubs) {
+                module?.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL)
+            }
         }
         //Jay has: telemetry.msTransmissionInterval = 50
 //        telemetry =
