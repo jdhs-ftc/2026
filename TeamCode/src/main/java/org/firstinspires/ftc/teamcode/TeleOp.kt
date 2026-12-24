@@ -124,7 +124,7 @@ class TeleOp : LinearOpMode() {
             //deal with shooter spinup/down, and speed, using the PIDF built into the motors!
 
             //TELEMETTRY
-            //jay uses drawing to draw the feild and robot, maybye make this work.
+            //jay uses drawing to draw the field and robot, maybe make this work.
             //add to list of avg loop time used to find avg loop time, .removeFirst() if over a set size. (1000)
 
             //add conditional telemetry outputs
