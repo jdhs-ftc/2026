@@ -4,18 +4,21 @@ import com.qualcomm.robotcore.hardware.DcMotorEx
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.PIDFCoefficients
 import org.firstinspires.ftc.teamcode.assistants.TicksHandler
+import kotlin.math.absoluteValue
 
 //LAUNCHER MOTORS MUST MUST MUST BE PLUGGED INTO PORTS 0 AND 3 OR IT WHILL HAVE PROBLEMS PERHAPS SAME WITH ANY OTHER ENCODER REQUIRED IDEALLY
 
 //USE DcMotorEx to get access to the PIDF control
 
 class Launcher {
-    val tick: TicksHandler
+    val tick= TicksHandler()
     val leftFlywheel: DcMotorEx
     val rightFlywheel: DcMotorEx
-    var speed = 0.00
+    var speed = 0.00 //speed in ticks/sec
+    //
+    val acceptable_target_range = 50 //range in ticks/sec that flywheel is considered At Target
     val right_Flywheel_offset = 0.00
-    val right_Flywheel_offset_multiplyer = 1.00
+    val right_Flywheel_multiplyer = 1.00
     //new pidf vals for left flywheel
     val lP = 0.0
     val lI = 0.0
@@ -29,7 +32,7 @@ class Launcher {
     //compile PIDF values
     val leftPIDF = PIDFCoefficients(lP, lI, lD, lF);
     val rightPIDF = PIDFCoefficients(rP, rI, rD, rF);
-    constructor(hardwareMap: HardwareMap, tick: TicksHandler){
+    constructor(hardwareMap: HardwareMap){
         //get motors as an extended dc motor
         leftFlywheel = hardwareMap.get("LeftSpin") as DcMotorEx
         rightFlywheel = hardwareMap.get("RightSpin") as DcMotorEx
@@ -39,17 +42,27 @@ class Launcher {
         //set to run with encoder
         leftFlywheel.mode = DcMotor.RunMode.RUN_USING_ENCODER
         rightFlywheel.mode = DcMotor.RunMode.RUN_USING_ENCODER
-        this.tick = tick
+
     }
+    //note: overspeed is handled inside tickshandler
     private fun ApplySpeed(){
+        @Suppress("UsePropertyAccessSyntax")
         leftFlywheel.setVelocity(speed)
-        rightFlywheel.setVelocity((speed*right_Flywheel_offset_multiplyer)+right_Flywheel_offset)
+        @Suppress("UsePropertyAccessSyntax")
+        rightFlywheel.setVelocity((speed*right_Flywheel_multiplyer)+right_Flywheel_offset)
     }
     fun SetSpeed(newspeed: Double){
         speed = tick.toticks(newspeed)
         ApplySpeed()
     }
-    fun incrementSpeed()
+    fun incrementSpeed(increment: Int){
+        speed += increment
+        ApplySpeed()
+    }
+    fun isAtTarget(target: Int):Boolean {
+        @Suppress("UsePropertyAccessSyntax")
+        return ((leftFlywheel.getVelocity() - target).absoluteValue< acceptable_target_range && (rightFlywheel.getVelocity() - target).absoluteValue< acceptable_target_range)
+    }
 
 
 }

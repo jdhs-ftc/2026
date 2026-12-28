@@ -7,7 +7,7 @@ package org.firstinspires.ftc.teamcode.assistants
 
 class TicksHandler {
     //no constructor stuff need
-    val max_ticks: Int
+    public val max_ticks: Int
 
     constructor(){max_ticks = 2800}
     constructor(newmax_ticks:Int){

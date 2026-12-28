@@ -48,7 +48,8 @@ class TeleOp : LinearOpMode() {
         //unkonwn direct purpose, look into this
 
         //init drive classes
-        val launcher = Launcher(hardwareMap, TODO())
+        val launcher = Launcher(hardwareMap)
+
 
 
         //jay sets light colour using robot.light.color = PoseStorage.currentTeam.color (saved posestorage of current team colour in Auto)
