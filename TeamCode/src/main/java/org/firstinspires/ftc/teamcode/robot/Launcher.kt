@@ -11,6 +11,8 @@ import kotlin.math.absoluteValue
 //USE DcMotorEx to get access to the PIDF control
 
 class Launcher {
+
+    val PIDF_is_tuned = false //change to true once pidf values are tuned
     val tick= TicksHandler()
 
     val nectar = 67 //found nectar ticks
@@ -23,7 +25,7 @@ class Launcher {
     val rightFlywheel: DcMotorEx
     var speed = 0.00 //changing variable holding target speed in ticks/sec
     //
-    val acceptable_target_range = 50 //range in ticks/sec that flywheel is considered At Target
+    val acceptable_target_range = 25 //range in ticks/sec that flywheel is considered At Target
     val right_Flywheel_offset = 0.00
     val right_Flywheel_multiplyer = 1.00
     //new pidf vals for left flywheel
@@ -43,15 +45,17 @@ class Launcher {
         //get motors as an extended dc motor
         leftFlywheel = hardwareMap.get("LeftSpin") as DcMotorEx
         rightFlywheel = hardwareMap.get("RightSpin") as DcMotorEx
-        //apply pidf values
-        leftFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, leftPIDF)
-        rightFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, rightPIDF)
+        //apply new pidf values if they are tuned
+        if(PIDF_is_tuned){
+            leftFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, leftPIDF)
+            rightFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, rightPIDF)
+        }
         //set to run with encoder
         leftFlywheel.mode = DcMotor.RunMode.RUN_USING_ENCODER
         rightFlywheel.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
     }
-    //note: overspeed is handled inside tickshandler
+    //note: overspeed is handled inside tickshandler only for setspeed and could murder the bot because of that. valor can fix if valor starts coding, otherwise i not touch
     private fun ApplySpeed(){
         @Suppress("UsePropertyAccessSyntax")
         leftFlywheel.setVelocity(speed)

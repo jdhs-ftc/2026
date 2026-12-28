@@ -20,10 +20,11 @@ class TeleOp : LinearOpMode() {
     //varois booleans to toggle showing/hiding various telemetries, turniong off not used ones hides cluttery unnescisary data, and minor perf boost
     val showDriverTel = true
     val showLoopTime = true
-    val showWheelTel = true
+    val showWheelTel = false
     val showStateTel = true
     val showIntakeTel = true
-    val showShooterTel = true
+    val showFlywheelDebug = true
+    val showExtraFlywheelDebug = true
 
     // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) perhaps
     var Aiming = false
@@ -31,7 +32,8 @@ class TeleOp : LinearOpMode() {
 
 
     override fun runOpMode() {
-
+        telemetry.addData("State", "Preparing")
+        telemetry.update()
         val time = ElapsedTime()
 
         //( by ASExtraLogging start? and april tag  enablement)
@@ -61,7 +63,8 @@ class TeleOp : LinearOpMode() {
 
         //vars to use
         var speed = 0.70
-
+        telemetry.addData("State", "Ready")
+        telemetry.update()
         waitForStart()
 
         if (isStopRequested) return
@@ -69,7 +72,6 @@ class TeleOp : LinearOpMode() {
         //runing loop
         while (opModeIsActive()) {
             //reset loop time, CLEAR BULK CACHEing
-
 
             // Important Step  using MANUAL mode, you must clear the BulkCache once per control cycle
             for (module in allHubs!!) {
@@ -79,17 +81,27 @@ class TeleOp : LinearOpMode() {
 
             //init a lot of booleans that define actions to do this turn, also drive modifiers
             //ensure: intake toggles, outake, transfer stop/start, aiming?, firing, shooter reverse, shooter on/off
+            //mods
             val driveModeSnail = false //not yet mapped
             val driveModeTurbo = false //not yet mapped
             val driveModeZoom = true //not yet mapped
             val driveModeLocalOvveride = false //not yet mapped
-            val IntakeToggled = gamepad1.xWasPressed()
-            val IntakeOn = gamepad1.leftBumperWasPressed()
-            val IntakeOff = gamepad1.leftBumperWasReleased()
-            val Outake = gamepad1.b
-            val drive = gamepad1.left_stick_y
-            val strafe = gamepad1.left_stick_x
-            val axial = gamepad1.right_stick_x
+
+            //intake
+            val IntakeToggle = gamepad1.xWasPressed()
+            val IntakeOn = gamepad1.right_bumper
+            val Outake = gamepad1.left_bumper
+
+            //shooter
+            val increase = gamepad1.dpadUpWasPressed()
+            val decrease = gamepad1.dpadDownWasPressed()
+            val smallIncrease = gamepad1.dpadRightWasPressed()
+            val smallDecrease = gamepad1.dpadLeftWasPressed()
+
+            //movement
+            val vertical = gamepad1.left_stick_y
+            val horizontal = gamepad1.left_stick_x
+            val rotational = gamepad1.right_stick_x
             val startAim = gamepad1.aWasPressed()
             val stopaim = gamepad1.aWasReleased()//I do not like this
             //Y shall be used for other aiming function
@@ -107,6 +119,10 @@ class TeleOp : LinearOpMode() {
             //put speed handles (we may want like 70% speed to be default with a super speed mode as well as slow mode, also somewhere have a toggle for slow for little chillens
 
 
+
+
+
+            //Conditional Movement Code
             if (feildCentric) {
                 //find vector of rotation and  team specific vector from feild
                 //use triggers (only if over like 0.01 ish) to rotate target heading and reset driver turned
@@ -119,15 +135,41 @@ class TeleOp : LinearOpMode() {
             } else {
                 //standared robot centric movement
             }
+
             //jay uses RR for all the controls, passing shooter spin up and spin down as run functions using RR
             //deal with shooter spinup/down, and speed, using the PIDF built into the motors!
+
+            //PRIMARY SHOOTER/etc Code:
+
+
 
             //TELEMETTRY
             //jay uses drawing to draw the field and robot, maybe make this work.
             //add to list of avg loop time used to find avg loop time, .removeFirst() if over a set size. (1000)
-
+            telemetry.addData("Current State", "Running, Elapsed Time: " + runtime.toString())
             //add conditional telemetry outputs
+            if (showDriverTel) {
 
+            }
+            if (showLoopTime) {
+
+            }
+            if (showWheelTel) {
+
+            }
+            if (showStateTel) {
+
+            }
+            if (showIntakeTel) {
+
+            }
+            if (showFlywheelDebug) {
+                telemetry.addData("Flywheel Target", launcher.speed)
+            }
+            if (showExtraFlywheelDebug){
+                telemetry.addData("Flywheel In Range", launcher.isAtTarget(launcher.speed.toInt()))
+            }
+            telemetry.update()
 
         }
 
