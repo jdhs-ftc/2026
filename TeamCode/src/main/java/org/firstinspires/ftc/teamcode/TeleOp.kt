@@ -4,11 +4,7 @@ import com.qualcomm.hardware.lynx.LynxModule
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
-import com.qualcomm.robotcore.hardware.DcMotorEx
-import com.qualcomm.robotcore.hardware.HardwareMap
-
-
-
+import org.firstinspires.ftc.teamcode.robot.Launcher
 
 
 @TeleOp(name = "Tele Ops we are fire")
@@ -29,7 +25,7 @@ class TeleOp : LinearOpMode() {
     val showIntakeTel = true
     val showShooterTel = true
 
-    // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) lowkey cooking
+    // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) perhaps
     var Aiming = false
 
 
@@ -52,16 +48,18 @@ class TeleOp : LinearOpMode() {
         //unkonwn direct purpose, look into this
 
         //init drive classes
+        val launcher = Launcher(hardwareMap, TODO())
+
 
         //jay sets light colour using robot.light.color = PoseStorage.currentTeam.color (saved posestorage of current team colour in Auto)
 
 
         //val to allow enabling feild centric mode
-        val feildCentric = false
+        var feildCentric = false
         val feildCentricToggleable = false
 
         //vars to use
-        var speed = 1.00
+        var speed = 0.70
 
         waitForStart()
 

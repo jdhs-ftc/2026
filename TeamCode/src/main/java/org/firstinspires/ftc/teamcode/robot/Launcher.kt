@@ -1,7 +1,55 @@
 package org.firstinspires.ftc.teamcode.robot
+import com.qualcomm.robotcore.hardware.DcMotor
+import com.qualcomm.robotcore.hardware.DcMotorEx
+import com.qualcomm.robotcore.hardware.HardwareMap
+import com.qualcomm.robotcore.hardware.PIDFCoefficients
+import org.firstinspires.ftc.teamcode.assistants.TicksHandler
 
 //LAUNCHER MOTORS MUST MUST MUST BE PLUGGED INTO PORTS 0 AND 3 OR IT WHILL HAVE PROBLEMS PERHAPS SAME WITH ANY OTHER ENCODER REQUIRED IDEALLY
 
-//USE DcMotorEx to get access to the PIDF controll
+//USE DcMotorEx to get access to the PIDF control
+
 class Launcher {
+    val tick: TicksHandler
+    val leftFlywheel: DcMotorEx
+    val rightFlywheel: DcMotorEx
+    var speed = 0
+    val right_Flywheel_offset = 0.00
+    val right_Flywheel_offset_multiplyer = 1.00
+    //new pidf vals for left flywheel
+    val lP = 0.0
+    val lI = 0.0
+    val lD = 0.0
+    val lF = 0.0
+    //new pidf for right flywheel
+    val rP = 0.0
+    val rI = 0.0
+    val rD = 0.0
+    val rF = 0.0
+    //compile PIDF values
+    val leftPIDF = PIDFCoefficients(lP, lI, lD, lF);
+    val rightPIDF = PIDFCoefficients(rP, rI, rD, rF);
+    constructor(hardwareMap: HardwareMap, tick: TicksHandler){
+        //get motors as an extended dc motor
+        leftFlywheel = hardwareMap.get("LeftSpin") as DcMotorEx
+        rightFlywheel = hardwareMap.get("RightSpin") as DcMotorEx
+        //apply pidf values
+        leftFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, leftPIDF)
+        rightFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, rightPIDF)
+        //set to run with encoder
+        leftFlywheel.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        rightFlywheel.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        this.tick = tick
+    }
+    private fun ApplySpeed(){
+        leftFlywheel.setVelocity(speed)
+        rightFlywheel.setVelocity((speed*right_Flywheel_offset_multiplyer)+right_Flywheel_offset)
+    }
+    fun SetSpeed(newspeed: Double){
+        speed = tick.toticks(newspeed)
+        ApplySpeed()
+    }
+    fun incrementSpeed()
+
+
 }
