@@ -64,7 +64,6 @@ class TeleOp : LinearOpMode() {
         //not ready yet, dont ever enable untill it does something
 
         //vars to use
-        var speed = 0.70
         telemetry.addData("State", "Ready")
         telemetry.update()
         waitForStart()
@@ -137,6 +136,7 @@ class TeleOp : LinearOpMode() {
 
             } else {
                 //standared robot centric movement
+
             }
 
             //jay uses RR for all the controls, passing shooter spin up and spin down as run functions using RR

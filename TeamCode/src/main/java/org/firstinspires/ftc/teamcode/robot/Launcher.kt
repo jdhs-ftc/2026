@@ -89,7 +89,7 @@ class Launcher {
         return ((leftFlywheel.getVelocity() - target).absoluteValue< acceptableSpeedRange && (rightFlywheel.getVelocity() - target).absoluteValue< acceptableSpeedRange)
     }
     @Suppress("UsePropertyAccessSyntax")
-    fun getVelVel(): String {return ("left: " + leftFlywheel.getVelocity() + "right: " + rightFlywheel.getVelocity())}
+    fun getVelVel(): String {return (" left: " + leftFlywheel.getVelocity() + " right: " + rightFlywheel.getVelocity())}
 
 
 }
