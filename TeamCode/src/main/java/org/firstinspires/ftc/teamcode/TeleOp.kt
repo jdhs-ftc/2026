@@ -29,7 +29,8 @@ class TeleOp : LinearOpMode() {
 
     // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) perhaps
     var aiming = false
-
+    //continual variables
+    var rightTriggerHoldover = false //holds if it was triggered last iteration
 
 
     override fun runOpMode() {
@@ -93,6 +94,8 @@ class TeleOp : LinearOpMode() {
             val outake = gamepad1.left_bumper
 
             //shooter
+            val rightTriggerClicked: Boolean
+            if (gamepad1.right_trigger > 0.6 && !rightTriggerHoldover) {rightTriggerClicked = true; rightTriggerHoldover = true} else {rightTriggerHoldover = false; rightTriggerClicked = false}
             val increase = gamepad1.dpadUpWasPressed()
             val decrease = gamepad1.dpadDownWasPressed()
             val smallIncrease = gamepad1.dpadRightWasPressed()
@@ -144,7 +147,11 @@ class TeleOp : LinearOpMode() {
                 if(outake){ intake.intake(-0.7) }
                 else{intake.intake(1.0)}
             }
-
+            if (rightTriggerClicked){launcher.setSpeed(0.255)}
+            if (increase) {launcher.incrementSpeed(100)}
+            else if (decrease) {launcher.incrementSpeed(-100)}
+            else if (smallIncrease) {launcher.incrementSpeed(20)}
+            else if (smallDecrease) {launcher.incrementSpeed(-20)}
 
             //TELEMETTRY
             //jay uses drawing to draw the field and robot, maybe make this work.
@@ -168,9 +175,11 @@ class TeleOp : LinearOpMode() {
             }
             if (showFlywheelDebug) {
                 telemetry.addData("Flywheel Target in Ticks", launcher.targetSpeed)
+                telemetry.addData("Flywheel % Target", ((launcher.targetSpeed/launcher.tick.maxTicks)*1000).toInt().toDouble()/10)
             }
             if (showExtraFlywheelDebug){
                 telemetry.addData("Flywheel In Range", launcher.isAtTarget(launcher.targetSpeed.toInt()))
+                telemetry.addData("Actual Flywheel Speed", launcher.getVelVel())
             }
             telemetry.update()
 
