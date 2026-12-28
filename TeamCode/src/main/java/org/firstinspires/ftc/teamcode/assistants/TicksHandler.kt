@@ -14,12 +14,12 @@ class TicksHandler {
         max_ticks = newmax_ticks
     }
     //this is a handling class for ticks per second and stuff
-     public fun toticks(float: Double): Int {
+     public fun toticks(float: Double): Double {
         if (float>= -1.00 && float <= 1.00){
-            return (float * max_ticks).toInt()
+            return (float * max_ticks)
         }
-        else if (float<-1){return (-max_ticks)}
-        else {return (max_ticks)}
+        else if (float<-1){return ((-max_ticks).toDouble())}
+        else {return (max_ticks.toDouble())}
     }
     public fun tofloat(ticks: Int): Double {
         if (ticks>=(0-max_ticks)&& ticks <= max_ticks) {

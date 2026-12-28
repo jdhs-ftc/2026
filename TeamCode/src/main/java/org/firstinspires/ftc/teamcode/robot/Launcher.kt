@@ -13,7 +13,7 @@ class Launcher {
     val tick: TicksHandler
     val leftFlywheel: DcMotorEx
     val rightFlywheel: DcMotorEx
-    var speed = 0
+    var speed = 0.00
     val right_Flywheel_offset = 0.00
     val right_Flywheel_offset_multiplyer = 1.00
     //new pidf vals for left flywheel
