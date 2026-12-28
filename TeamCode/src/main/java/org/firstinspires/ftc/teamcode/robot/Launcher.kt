@@ -12,9 +12,16 @@ import kotlin.math.absoluteValue
 
 class Launcher {
     val tick= TicksHandler()
+
+    val nectar = 67 //found nectar ticks
+    val pollen = 67 //found pollen ticks
+
+    //for reference
+    val pollenrpm = 98 //nectar rpm = (nectar/2800)*6000
+    val nectarrpm = 98 //pollen rpm = (pollen/2800)*6000
     val leftFlywheel: DcMotorEx
     val rightFlywheel: DcMotorEx
-    var speed = 0.00 //speed in ticks/sec
+    var speed = 0.00 //changing variable holding target speed in ticks/sec
     //
     val acceptable_target_range = 50 //range in ticks/sec that flywheel is considered At Target
     val right_Flywheel_offset = 0.00
@@ -58,6 +65,20 @@ class Launcher {
     fun incrementSpeed(increment: Int){
         speed += increment
         ApplySpeed()
+    }
+    fun spinPollen(){
+        speed = pollen.toDouble()
+        ApplySpeed()
+    }
+    fun spinNectar(){
+        speed = nectar.toDouble()
+        ApplySpeed()
+    }
+    fun isPollenSpeed(): Boolean{
+        return isAtTarget(pollen)
+    }
+    fun isNectarSpeed(): Boolean{
+        return isAtTarget(nectar)
     }
     fun isAtTarget(target: Int):Boolean {
         @Suppress("UsePropertyAccessSyntax")
