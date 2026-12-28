@@ -4,6 +4,7 @@ import com.qualcomm.hardware.lynx.LynxModule
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
+import org.firstinspires.ftc.teamcode.robot.Intake
 import org.firstinspires.ftc.teamcode.robot.Launcher
 
 
@@ -51,7 +52,7 @@ class TeleOp : LinearOpMode() {
 
         //init drive classes
         val launcher = Launcher(hardwareMap)
-
+        val intake = Intake(hardwareMap)
 
 
         //jay sets light colour using robot.light.color = PoseStorage.currentTeam.color (saved posestorage of current team colour in Auto)
@@ -88,7 +89,6 @@ class TeleOp : LinearOpMode() {
 
 
             //intake
-            val intakeToggle = gamepad1.xWasPressed()
             val intakeOn = gamepad1.right_bumper
             val outake = gamepad1.left_bumper
 
@@ -140,7 +140,10 @@ class TeleOp : LinearOpMode() {
             //deal with shooter spinup/down, and speed, using the PIDF built into the motors!
 
             //PRIMARY SHOOTER/etc Code:
-
+            if (intakeOn){
+                if(outake){ intake.intake(-0.7) }
+                else{intake.intake(1.0)}
+            }
 
 
             //TELEMETTRY
@@ -164,10 +167,10 @@ class TeleOp : LinearOpMode() {
 
             }
             if (showFlywheelDebug) {
-                telemetry.addData("Flywheel Target in Ticks", launcher.speed)
+                telemetry.addData("Flywheel Target in Ticks", launcher.targetSpeed)
             }
             if (showExtraFlywheelDebug){
-                telemetry.addData("Flywheel In Range", launcher.isAtTarget(launcher.speed.toInt()))
+                telemetry.addData("Flywheel In Range", launcher.isAtTarget(launcher.targetSpeed.toInt()))
             }
             telemetry.update()
 

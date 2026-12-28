@@ -23,7 +23,7 @@ class Launcher {
     val nectarrpm = 98 //pollen rpm = (pollen/2800)*6000
     val leftFlywheel: DcMotorEx
     val rightFlywheel: DcMotorEx
-    var speed = 0.00 //changing variable holding target speed in ticks/sec
+    var targetSpeed = 0.00 //changing variable holding target speed in ticks/sec
     //
     val acceptableSpeedRange = 25 //range in ticks/sec that flywheel is considered At Target
     val rightFlywheelOffset = 0.00
@@ -58,24 +58,24 @@ class Launcher {
     //note: overspeed is handled inside tickshandler only for setspeed and could murder the bot because of that. valor can fix if valor starts coding, otherwise i not touch
     private fun applySpeed(){
         @Suppress("UsePropertyAccessSyntax")
-        leftFlywheel.setVelocity(speed)
+        leftFlywheel.setVelocity(targetSpeed)
         @Suppress("UsePropertyAccessSyntax")
-        rightFlywheel.setVelocity((speed*rightFlywheelMultiplyer)+rightFlywheelOffset)
+        rightFlywheel.setVelocity((targetSpeed*rightFlywheelMultiplyer)+rightFlywheelOffset)
     }
-    fun setSpeed(newspeed: Double){
-        speed = tick.toticks(newspeed)
+    fun setSpeed(newSpeed: Double){
+        targetSpeed = tick.toticks(newSpeed)
         applySpeed()
     }
     fun incrementSpeed(increment: Int){
-        speed += increment
+        targetSpeed += increment
         applySpeed()
     }
     fun spinPollen(){
-        speed = pollen.toDouble()
+        targetSpeed = pollen.toDouble()
         applySpeed()
     }
     fun spinNectar(){
-        speed = nectar.toDouble()
+        targetSpeed = nectar.toDouble()
         applySpeed()
     }
     fun isPollenSpeed(): Boolean{
