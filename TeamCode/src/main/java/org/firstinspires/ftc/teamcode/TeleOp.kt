@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.robot.Launcher
 @TeleOp(name = "Tele Ops we are fire")
 class TeleOp : LinearOpMode() {
 
-    //jay makes a pidf controller,, also a brake threshold and heading Ks
+    //jay makes a PIDF controller, also a brake threshold and heading Ks
 
     //Jay finds and saves the expansion and drive hub, I just making it quick, no distinction
     // Important Step 2: Get access to a list of Expansion Hub Modules to enable changing caching methods.
@@ -27,7 +27,7 @@ class TeleOp : LinearOpMode() {
     val showExtraFlywheelDebug = true
 
     // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) perhaps
-    var Aiming = false
+    var aiming = false
 
 
 
@@ -59,7 +59,7 @@ class TeleOp : LinearOpMode() {
 
         //val to allow enabling feild centric mode
         var feildCentric = false
-        val feildCentricToggleable = false
+        //not ready yet, dont ever enable untill it does something
 
         //vars to use
         var speed = 0.70
@@ -84,13 +84,13 @@ class TeleOp : LinearOpMode() {
             //mods
             val driveModeSnail = false //not yet mapped
             val driveModeTurbo = false //not yet mapped
-            val driveModeZoom = true //not yet mapped
-            val driveModeLocalOvveride = false //not yet mapped
+            val driveModeZoom = false //not yet mapped
+
 
             //intake
-            val IntakeToggle = gamepad1.xWasPressed()
-            val IntakeOn = gamepad1.right_bumper
-            val Outake = gamepad1.left_bumper
+            val intakeToggle = gamepad1.xWasPressed()
+            val intakeOn = gamepad1.right_bumper
+            val outake = gamepad1.left_bumper
 
             //shooter
             val increase = gamepad1.dpadUpWasPressed()
@@ -146,7 +146,7 @@ class TeleOp : LinearOpMode() {
             //TELEMETTRY
             //jay uses drawing to draw the field and robot, maybe make this work.
             //add to list of avg loop time used to find avg loop time, .removeFirst() if over a set size. (1000)
-            telemetry.addData("Current State", "Running, Elapsed Time: " + runtime.toString())
+            telemetry.addData("Current State", "Running, Elapsed Time: $runtime")
             //add conditional telemetry outputs
             if (showDriverTel) {
 
@@ -164,7 +164,7 @@ class TeleOp : LinearOpMode() {
 
             }
             if (showFlywheelDebug) {
-                telemetry.addData("Flywheel Target", launcher.speed)
+                telemetry.addData("Flywheel Target in Ticks", launcher.speed)
             }
             if (showExtraFlywheelDebug){
                 telemetry.addData("Flywheel In Range", launcher.isAtTarget(launcher.speed.toInt()))

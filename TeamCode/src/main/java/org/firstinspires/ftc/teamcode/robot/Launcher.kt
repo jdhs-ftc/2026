@@ -12,7 +12,7 @@ import kotlin.math.absoluteValue
 
 class Launcher {
 
-    val PIDF_is_tuned = false //change to true once pidf values are tuned
+    val PIDFisTuned = false //change to true once pidf values are tuned
     val tick= TicksHandler()
 
     val nectar = 67 //found nectar ticks
@@ -25,9 +25,9 @@ class Launcher {
     val rightFlywheel: DcMotorEx
     var speed = 0.00 //changing variable holding target speed in ticks/sec
     //
-    val acceptable_target_range = 25 //range in ticks/sec that flywheel is considered At Target
-    val right_Flywheel_offset = 0.00
-    val right_Flywheel_multiplyer = 1.00
+    val acceptableSpeedRange = 25 //range in ticks/sec that flywheel is considered At Target
+    val rightFlywheelOffset = 0.00
+    val rightFlywheelMultiplyer = 1.00
     //new pidf vals for left flywheel
     val lP = 0.0
     val lI = 0.0
@@ -39,14 +39,14 @@ class Launcher {
     val rD = 0.0
     val rF = 0.0
     //compile PIDF values
-    val leftPIDF = PIDFCoefficients(lP, lI, lD, lF);
-    val rightPIDF = PIDFCoefficients(rP, rI, rD, rF);
+    val leftPIDF = PIDFCoefficients(lP, lI, lD, lF)
+    val rightPIDF = PIDFCoefficients(rP, rI, rD, rF)
     constructor(hardwareMap: HardwareMap){
         //get motors as an extended dc motor
         leftFlywheel = hardwareMap.get("LeftSpin") as DcMotorEx
         rightFlywheel = hardwareMap.get("RightSpin") as DcMotorEx
         //apply new pidf values if they are tuned
-        if(PIDF_is_tuned){
+        if(PIDFisTuned){
             leftFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, leftPIDF)
             rightFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, rightPIDF)
         }
@@ -56,27 +56,27 @@ class Launcher {
 
     }
     //note: overspeed is handled inside tickshandler only for setspeed and could murder the bot because of that. valor can fix if valor starts coding, otherwise i not touch
-    private fun ApplySpeed(){
+    private fun applySpeed(){
         @Suppress("UsePropertyAccessSyntax")
         leftFlywheel.setVelocity(speed)
         @Suppress("UsePropertyAccessSyntax")
-        rightFlywheel.setVelocity((speed*right_Flywheel_multiplyer)+right_Flywheel_offset)
+        rightFlywheel.setVelocity((speed*rightFlywheelMultiplyer)+rightFlywheelOffset)
     }
-    fun SetSpeed(newspeed: Double){
+    fun setSpeed(newspeed: Double){
         speed = tick.toticks(newspeed)
-        ApplySpeed()
+        applySpeed()
     }
     fun incrementSpeed(increment: Int){
         speed += increment
-        ApplySpeed()
+        applySpeed()
     }
     fun spinPollen(){
         speed = pollen.toDouble()
-        ApplySpeed()
+        applySpeed()
     }
     fun spinNectar(){
         speed = nectar.toDouble()
-        ApplySpeed()
+        applySpeed()
     }
     fun isPollenSpeed(): Boolean{
         return isAtTarget(pollen)
@@ -86,7 +86,7 @@ class Launcher {
     }
     fun isAtTarget(target: Int):Boolean {
         @Suppress("UsePropertyAccessSyntax")
-        return ((leftFlywheel.getVelocity() - target).absoluteValue< acceptable_target_range && (rightFlywheel.getVelocity() - target).absoluteValue< acceptable_target_range)
+        return ((leftFlywheel.getVelocity() - target).absoluteValue< acceptableSpeedRange && (rightFlywheel.getVelocity() - target).absoluteValue< acceptableSpeedRange)
     }
 
 
