@@ -4,6 +4,7 @@ import com.qualcomm.hardware.lynx.LynxModule
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
+import org.firstinspires.ftc.teamcode.robot.Drivetrain
 import org.firstinspires.ftc.teamcode.robot.Intake
 import org.firstinspires.ftc.teamcode.robot.Launcher
 
@@ -19,13 +20,13 @@ class TeleOp : LinearOpMode() {
 
     //jay saves the start pose and creates drivetrain var, as well as gamepads and speed and heading vars, and bools to decide wither to show various telemetry (do impliment this), and aimMode var and robot.
     //varois booleans to toggle showing/hiding various telemetries, turniong off not used ones hides cluttery unnescisary data, and minor perf boost
-    val showDriverTel = true
+    val showDriverTel = true //important notices that are not nessicary when things are set up right.
     val showLoopTime = true
-    val showWheelTel = false
+    val showWheelTel = true //cluttery
     val showStateTel = true
     val showIntakeTel = true
     val showFlywheelDebug = true
-    val showExtraFlywheelDebug = true
+    val showExtraFlywheelDebug = true //not helpfull unless tuning and cluttery
 
     // have an int that holds index in an array for aimode or whatever, to advance you can go (Val+1)%Max (using modulus) perhaps
     var aiming = false
@@ -52,6 +53,7 @@ class TeleOp : LinearOpMode() {
         //unkonwn direct purpose, look into this
 
         //init drive classes
+        val drivetrain = Drivetrain(hardwareMap)
         val launcher = Launcher(hardwareMap)
         val intake = Intake(hardwareMap)
 
@@ -83,9 +85,9 @@ class TeleOp : LinearOpMode() {
             //init a lot of booleans that define actions to do this turn, also drive modifiers
             //ensure: intake toggles, outake, transfer stop/start, aiming?, firing, shooter reverse, shooter on/off
             //mods
-            val driveModeSnail = false //not yet mapped
-            val driveModeTurbo = false //not yet mapped
-            val driveModeZoom = false //not yet mapped
+            val driveModeSnail = gamepad1.rightStickButtonWasPressed()
+            val driveModeTurbo = false //not yet mapped - max speed
+            val driveModeZoom = gamepad1.rightStickButtonWasReleased() //normal speed again
 
 
             //intake
@@ -101,9 +103,9 @@ class TeleOp : LinearOpMode() {
             val smallDecrease = gamepad1.dpadLeftWasPressed()
 
             //movement
-            val vertical = gamepad1.left_stick_y
-            val horizontal = gamepad1.left_stick_x
-            val rotational = gamepad1.right_stick_x
+            val vertical = gamepad1.left_stick_y.toDouble()
+            val horizontal = gamepad1.left_stick_x.toDouble()
+            val rotational = gamepad1.right_stick_x.toDouble()
             val startAim = gamepad1.aWasPressed()
             val stopaim = gamepad1.aWasReleased()//I do not like this
             //Y shall be used for other aiming function
@@ -119,7 +121,8 @@ class TeleOp : LinearOpMode() {
             //put vals for major/extra stuff, like dep stuff or switching teams
 
             //put speed handles (we may want like 70% speed to be default with a super speed mode as well as slow mode, also somewhere have a toggle for slow for little chillens
-
+            if (driveModeZoom){drivetrain.setSpeed(0.7)}
+            else if (driveModeSnail){drivetrain.setSpeed(0.3)}
 
 
 
@@ -135,7 +138,8 @@ class TeleOp : LinearOpMode() {
                 //pass axis motion controll as the adjusted vector of the inputs
 
             } else {
-                //standared robot centric movement
+                //standared robot centric movement passed through directly to Drivetrain
+                drivetrain.setMovementVector(vertical,horizontal, rotational)
 
             }
 
@@ -159,13 +163,13 @@ class TeleOp : LinearOpMode() {
             telemetry.addData("Current State", "Running, Elapsed Time: $runtime")
             //add conditional telemetry outputs
             if (showDriverTel) {
-
+                telemetry.addData("Drivetrain Mode", drivetrain.getModes())
             }
             if (showLoopTime) {
 
             }
             if (showWheelTel) {
-
+                telemetry.addData("Wheel Vels in Ticks/sec", drivetrain.getWheelSpeeds())
             }
             if (showStateTel) {
 

@@ -71,7 +71,7 @@ class Drivetrain {
     fun setSpeed(newSpeedMult: Double){
         speedMultiplier = if (newSpeedMult>0 && newSpeedMult<=1){newSpeedMult} else {0.7}
     }
-    fun setMovementVector(drive:Double, strafe:Double, yaw:Double){
+    fun setMovementVector(drive: Double, strafe: Double, yaw: Double){
         val longitudal = drive*speedMultiplier
         val lateral = drive*speedMultiplier
         val axial = yaw*speedMultiplier
