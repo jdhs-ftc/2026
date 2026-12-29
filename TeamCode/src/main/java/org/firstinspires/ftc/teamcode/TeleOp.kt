@@ -14,9 +14,7 @@ class TeleOp : LinearOpMode() {
 
     //jay makes a PIDF controller, also a brake threshold and heading Ks
 
-    //Jay finds and saves the expansion and drive hub, I just making it quick, no distinction
-    // Important Step 2: Get access to a list of Expansion Hub Modules to enable changing caching methods.
-    val allHubs: List<LynxModule?>? = hardwareMap.getAll<LynxModule?>(LynxModule::class.java)
+
 
     //jay saves the start pose and creates drivetrain var, as well as gamepads and speed and heading vars, and bools to decide wither to show various telemetry (do impliment this), and aimMode var and robot.
     //varois booleans to toggle showing/hiding various telemetries, turniong off not used ones hides cluttery unnescisary data, and minor perf boost
@@ -35,9 +33,13 @@ class TeleOp : LinearOpMode() {
 
 
     override fun runOpMode() {
+        val time = ElapsedTime()
         telemetry.addData("State", "Preparing")
         telemetry.update()
-        val time = ElapsedTime()
+
+        //Jay finds and saves the expansion and drive hub, I just making it quick, no distinction
+        // Important Step 2: Get access to a list of Expansion Hub Modules to enable changing caching methods.
+        val allHubs: List<LynxModule?>? = hardwareMap.getAll<LynxModule?>(LynxModule::class.java)
 
         //( by ASExtraLogging start? and april tag  enablement)
 
