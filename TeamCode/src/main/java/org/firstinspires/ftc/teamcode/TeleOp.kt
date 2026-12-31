@@ -150,8 +150,8 @@ class TeleOp : LinearOpMode() {
 
             //PRIMARY SHOOTER/etc Code:
             if (intakeOn){
-                if(outake){ intake.intake(-0.7) }
-                else{intake.intake(1.0)}
+                if(outake){ intake.intake(-0.6) }
+                else{intake.intake(0.9)}
             }
             if (rightTriggerClicked){launcher.setSpeed(0.255)}
             if (increase) {launcher.incrementSpeed(100)}
